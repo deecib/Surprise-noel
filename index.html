@@ -231,7 +231,6 @@
       color: var(--ink-soft);
       font-style: italic;
       text-align: center;
-      padding: 12px;
     }
 
     .resto-img-box img {
@@ -361,9 +360,9 @@
       margin-top: 16px;
     }
 
-    .btn-whatsapp {
-      background: #25d366;
-      color: #0b2e13;
+    .btn-messenger {
+      background: linear-gradient(135deg, #0084ff, #0066cc);
+      color: #ffffff;
       font-weight: 700;
       text-decoration: none;
       padding: 12px 18px;
@@ -435,20 +434,22 @@
       <h2>C'est noté ! ❤️</h2>
       <p id="modal-text"></p>
       <div class="modal-buttons">
-        <a id="whatsapp-link" class="btn-whatsapp" href="#" target="_blank" rel="noopener">Envoyer mon choix sur WhatsApp</a>
         <button id="copy-btn" class="btn-copy">Copier le message</button>
+        <a id="messenger-link" class="btn-messenger" href="https://m.me/TON_PSEUDO_MESSENGER" target="_blank" rel="noopener">Ouvrir Messenger</a>
         <button id="close-modal-btn" class="btn-close">Retourner voir les autres restaurants</button>
       </div>
     </div>
   </div>
 
   <script>
+    const MESSENGER_USERNAME = "TON_PSEUDO_MESSENGER";
+
     const restaurants = [
       {
         name: "MOLFAR",
         rating: 4.4,
         reviews: "170 avis",
-        description: "Rue Bodenbroek 12, 1000 Bruxelles — Site : molfar.brussels",
+        description: "Rue Bodenbroek 12, 1000 Bruxelles — Cuisine ukrainienne moderne et chaleureuse, cadre intimiste au cœur du Sablon.",
         mapUrl: "https://maps.app.goo.gl/wvoRNXUEGUCuxGbf6",
         image: "resto1.jpg"
       },
@@ -456,7 +457,7 @@
         name: "Gramm Restaurant",
         rating: 4.4,
         reviews: "270 avis",
-        description: "Rue de Flandre 86, 1000 Bruxelles — Site : grammrestaurant.be",
+        description: "Rue de Flandre 86, 1000 Bruxelles — Bistronomie créative, ambiance tamisée et produits de saison d'exception.",
         mapUrl: "https://maps.app.goo.gl/Xn7icDttVub7ugNU7?g_st=ac",
         image: "resto2.jpg"
       },
@@ -464,7 +465,7 @@
         name: "Madagasikara",
         rating: 4.7,
         reviews: "397 avis",
-        description: "Rue de Flandre 10, 1000 Bruxelles — Site : madagasikara.be",
+        description: "Rue de Flandre 10, 1000 Bruxelles — Voyage gustatif authentique aux saveurs et épices de Madagascar, accueil chaleureux.",
         mapUrl: "https://maps.app.goo.gl/nAHyzttRHVnoAkue6",
         image: "resto3.jpg"
       },
@@ -472,7 +473,7 @@
         name: "Restaurant Strofilia",
         rating: 4.6,
         reviews: "1,8K avis",
-        description: "Rue du Marché aux Porcs 11/13, 1000 Bruxelles — Site : strofilia.be",
+        description: "Rue du Marché aux Porcs 11/13, 1000 Bruxelles — Superbe cave voûtée en briques anciennes, cuisine grecque raffinée et festive.",
         mapUrl: "https://maps.app.goo.gl/GV6WZafKNEHhSp2c6",
         image: "resto4.jpg"
       },
@@ -480,7 +481,7 @@
         name: "Restaurant Umā",
         rating: 4.7,
         reviews: "461 avis",
-        description: "Rue de la Reinette 8, 1000 Bruxelles — Site : uma-restaurant.com",
+        description: "Rue de la Reinette 8, 1000 Bruxelles — Bistronomie moderne et romantique, accords subtils et atmosphère feutrée.",
         mapUrl: "https://maps.app.goo.gl/aFMR1EVNdoCEQj498?g_st=ac",
         image: "resto5.jpg"
       },
@@ -488,7 +489,7 @@
         name: "Le Selecto",
         rating: 4.5,
         reviews: "1,5K avis",
-        description: "Rue de Flandre 95, 1000 Bruxelles — Site : leselecto.com",
+        description: "Rue de Flandre 95, 1000 Bruxelles — Bistro bruxellois chic et convivial, plats généreux, convivialité et beau choix de vins.",
         mapUrl: "https://maps.app.goo.gl/aXQdwMmUZktD9hFg6",
         image: "resto6.jpg"
       },
@@ -496,7 +497,7 @@
         name: "Eccetera",
         rating: 4.4,
         reviews: "1,6K avis",
-        description: "Chaussée de Wavre 402, 1040 Etterbeek — Site : eccetera.be",
+        description: "Chaussée de Wavre 402, 1040 Etterbeek — Trattoria italienne authentique, pâtes fraîches maison et ambiance familiale.",
         mapUrl: "https://maps.app.goo.gl/bt5MiRTXUbfum1et5?g_st=ac",
         image: "resto7.jpg"
       },
@@ -504,7 +505,7 @@
         name: "La Table de Mus",
         rating: 4.6,
         reviews: "777 avis",
-        description: "Place de la Vieille Halle aux Blés 31, 1000 Bruxelles — Site : latabledemus.be",
+        description: "Place de la Vieille Halle aux Blés 31, 1000 Bruxelles — Expérience gastronomique intimiste, cadre élégant et cuisine inventive.",
         mapUrl: "https://maps.app.goo.gl/GDBotfvgRLRixKmi9?g_st=ac",
         image: "resto8.jpg"
       },
@@ -512,7 +513,7 @@
         name: "133 Chez Adrien",
         rating: 4.8,
         reviews: "525 avis",
-        description: "Rue Jourdan 133, 1060 Saint-Gilles — Site : 133chezadrien.com",
+        description: "Rue Jourdan 133, 1060 Saint-Gilles — Bistro de quartier chaleureux, produits de saison frais, ambiance ultra accueillante.",
         mapUrl: "https://maps.app.goo.gl/uDDkRPYczpVjmk738?g_st=ac",
         image: "resto9.jpg"
       },
@@ -520,7 +521,7 @@
         name: "La Bonne Chère",
         rating: 4.9,
         reviews: "752 avis",
-        description: "Rue Notre-Seigneur 19, 1000 Bruxelles — Site : labonnechere.be",
+        description: "Rue Notre-Seigneur 19, 1000 Bruxelles — Cuisine gastronomique d'une grande finesse, intimiste, l'un des joyaux cachés de Bruxelles.",
         mapUrl: "https://maps.app.goo.gl/7ZuB4E3T1BMNVgkf8?g_st=ac",
         image: "resto10.jpg"
       }
@@ -601,15 +602,15 @@
 
     const modal = document.getElementById("confirm-modal");
     const modalText = document.getElementById("modal-text");
-    const whatsappLink = document.getElementById("whatsapp-link");
+    const messengerLink = document.getElementById("messenger-link");
     const copyBtn = document.getElementById("copy-btn");
     let currentShareMessage = "";
 
     window.chooseRestaurant = function(index) {
       const r = restaurants[index];
       currentShareMessage = `Coucou ! Pour notre cadeau de Noël, j'ai choisi : ${r.name} (${r.mapUrl}) 🎄❤️`;
-      modalText.textContent = `Tu as choisi « ${r.name} ». Envoie-moi ton choix en un clic !`;
-      whatsappLink.href = `https://wa.me/?text=${encodeURIComponent(currentShareMessage)}`;
+      modalText.textContent = `Tu as choisi « ${r.name} ». Copie le message puis ouvre Messenger pour me l'envoyer !`;
+      messengerLink.href = `https://m.me/${encodeURIComponent(MESSENGER_USERNAME)}`;
       copyBtn.textContent = "Copier le message";
       modal.classList.add("open");
     };
